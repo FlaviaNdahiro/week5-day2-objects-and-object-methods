@@ -52,3 +52,192 @@ console.log("\nREAD PROPERTY USING VARIABLE");
 
 const field = "city";
 console.log(profile[field]);
+
+
+
+
+// ==========================================
+// PART 2: ARRAY OF OBJECTS
+// ==========================================
+
+console.log("\n================================");
+console.log("PART 2: STUDENT RECORDS");
+console.log("================================");
+
+// Student cohort
+const cohort = [
+  {
+    id: 1,
+    name: "Aline",
+    scores: { html: 90, css: 85, js: 70 },
+    city: "Kigali",
+  },
+  {
+    id: 2,
+    name: "Eric",
+    scores: { html: 70, css: 60, js: 88 },
+    city: "Huye",
+  },
+  {
+    id: 3,
+    name: "Grace",
+    scores: { html: 95, css: 92, js: 94 },
+    city: "Kigali",
+  },
+  {
+    id: 4,
+    name: "Jean",
+    scores: { html: 55, css: 65, js: 50 },
+    city: "Musanze",
+  },
+];
+
+// Calculate a student's average score
+function getAverage(student) {
+  const scores = Object.values(student.scores);
+
+  const total = scores.reduce((sum, score) => sum + score, 0);
+
+  return Number((total / scores.length).toFixed(2));
+}
+
+// Test getAverage()
+console.log("\nSTUDENT AVERAGES");
+
+cohort.forEach((student) => {
+  console.log(`${student.name}: ${getAverage(student)}`);
+});
+
+
+
+// Create a new array with each student's average
+const studentsWithAverages = cohort.map((student) => {
+  return {
+    ...student,
+    average: getAverage(student),
+  };
+});
+
+// Display students with their averages
+console.log("\nSTUDENTS WITH AVERAGES");
+
+console.log(studentsWithAverages);
+
+// Confirm the original cohort was not changed
+console.log("\nORIGINAL COHORT");
+
+console.log(cohort);
+
+
+// Find the student with the highest average
+const topStudent = studentsWithAverages.reduce((top, student) => {
+  return student.average > top.average ? student : top;
+});
+
+// Display the top student
+console.log("\nTOP STUDENT");
+
+console.log(topStudent);
+
+
+// Group students by city
+const studentsByCity = cohort.reduce((groups, student) => {
+  if (!groups[student.city]) {
+    groups[student.city] = [];
+  }
+
+  groups[student.city].push(student.name);
+
+  return groups;
+}, {});
+
+// Display students grouped by city
+console.log("\nSTUDENTS GROUPED BY CITY");
+
+console.log(studentsByCity);
+
+// Create an ID-to-name lookup object
+const studentLookup = Object.fromEntries(
+  cohort.map((student) => [student.id, student.name])
+);
+
+// Display the lookup object
+console.log("\nSTUDENT ID LOOKUP");
+
+console.log(studentLookup);
+
+
+
+// ==========================================
+// PART 3: OBJECT REFERENCES
+// ==========================================
+
+console.log("\n================================");
+console.log("PART 3: OBJECT REFERENCES");
+console.log("================================");
+
+// Demonstrate the reference problem
+const referenceCopy = cohort[0];
+
+referenceCopy.city = "Huye";
+
+console.log("\nREFERENCE COPY");
+console.log(referenceCopy);
+
+console.log("\nORIGINAL STUDENT AFTER REFERENCE CHANGE");
+console.log(cohort[0]);
+
+// Fix the reference problem using spread syntax
+const shallowCopy = { ...cohort[1] };
+
+// Change the copied student's city
+shallowCopy.city = "Kigali";
+
+console.log("\nSHALLOW COPY");
+console.log(shallowCopy);
+
+console.log("\nORIGINAL STUDENT AFTER SHALLOW COPY");
+console.log(cohort[1]);
+
+// Demonstrate that nested objects are still shared
+shallowCopy.scores.html = 100;
+
+console.log("\nSHALLOW COPY SCORES");
+console.log(shallowCopy.scores);
+
+console.log("\nORIGINAL SCORES AFTER NESTED CHANGE");
+console.log(cohort[1].scores);
+
+// Create a deep copy using structuredClone()
+const deepCopy = structuredClone(cohort[2]);
+
+// Change the copied student's city and nested score
+deepCopy.city = "Huye";
+deepCopy.scores.html = 100;
+
+console.log("\nDEEP COPY");
+console.log(deepCopy);
+
+console.log("\nORIGINAL STUDENT AFTER DEEP COPY");
+console.log(cohort[2]);
+
+
+// Update a student's score without mutating the original
+function updateScore(student, subject, value) {
+  return {
+    ...student,
+    scores: {
+      ...student.scores,
+      [subject]: value,
+    },
+  };
+}
+
+// Update Aline's JavaScript score
+const updatedStudent = updateScore(cohort[0], "js", 95);
+
+console.log("\nUPDATED STUDENT");
+console.log(updatedStudent);
+
+console.log("\nORIGINAL STUDENT");
+console.log(cohort[0]);
