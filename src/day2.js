@@ -277,3 +277,41 @@ const studentDetails = {
 
 console.log("\nCOMPUTED PROPERTY");
 console.log(studentDetails);
+
+
+// ==========================================
+// JSON SERIALIZATION AND OBJECT FREEZE
+// ==========================================
+
+console.log("\n================================");
+console.log("JSON AND OBJECT FREEZE");
+console.log("================================");
+
+// Convert an object into a JSON string
+const profileJSON = JSON.stringify(profile);
+
+console.log("\nJSON STRING");
+console.log(profileJSON);
+
+// Convert the JSON string back into an object
+const restoredProfile = JSON.parse(profileJSON);
+
+console.log("\nRESTORED PROFILE");
+console.log(restoredProfile);
+
+// Freeze an object to prevent changes
+const frozenStudent = Object.freeze({
+  name: "Grace",
+  city: "Kigali",
+});
+
+// Attempt to change a frozen property
+frozenStudent.city = "Huye";
+
+console.log("\nFROZEN STUDENT");
+console.log(frozenStudent);
+
+console.log(
+  "Is student frozen:",
+  Object.isFrozen(frozenStudent)
+);
