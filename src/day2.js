@@ -241,3 +241,39 @@ console.log(updatedStudent);
 
 console.log("\nORIGINAL STUDENT");
 console.log(cohort[0]);
+
+
+
+
+
+// ==========================================
+// EXTRA: OBJECT METHODS AND PROPERTY CHECKS
+// ==========================================
+
+console.log("\n================================");
+console.log("OBJECT METHODS");
+console.log("================================");
+
+// Get all property names
+console.log("\nOBJECT KEYS");
+console.log(Object.keys(profile));
+
+// Get all property values
+console.log("\nOBJECT VALUES");
+console.log(Object.values(profile));
+
+// Check whether properties exist
+console.log("\nPROPERTY CHECKS");
+console.log("Has name:", Object.hasOwn(profile, "name"));
+console.log("Has email:", Object.hasOwn(profile, "email"));
+
+// Create an object with a computed property name
+const propertyName = "course";
+
+const studentDetails = {
+  name: "Flavia Ndahiro",
+  [propertyName]: "Computer Networking",
+};
+
+console.log("\nCOMPUTED PROPERTY");
+console.log(studentDetails);
