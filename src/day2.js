@@ -237,6 +237,29 @@ console.log(
 // Test invalid score and subject
 console.log("\nVALIDATION TESTS");
 
+const originalAlineScore = cohort[0].scores.js;
+
+const invalidTests = [
+  { subject: "js", value: 120 },
+  { subject: "js", value: -5 },
+  { subject: "js", value: "ninety" },
+  { subject: "python", value: 80 },
+];
+
+invalidTests.forEach((test, index) => {
+  try {
+    updateScore(cohort[0], test.subject, test.value);
+    console.log(`Test ${index + 1}: Unexpected success`);
+  } catch (error) {
+    console.log(`Test ${index + 1}: ${error.message}`);
+  }
+});
+
+console.log(
+  "Original Aline score unchanged:",
+  cohort[0].scores.js === originalAlineScore
+);
+
 try {
   updateScore(cohort[0], "js", 120);
 } catch (error) {
