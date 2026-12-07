@@ -1,13 +1,17 @@
 
 // ==========================================
 // WEEK 5 DAY 2 - OBJECTS & OBJECT METHODS
-// PART 1: SINGLE OBJECT
+// ADVANCED FRONTEND WEB DEVELOPMENT
+// ==========================================
+
+// ==========================================
+// PART 1: SINGLE STUDENT OBJECT
 // ==========================================
 
 // Create a student profile object
 const profile = {
   name: "Flavia Ndahiro",
-  age: 0, // Temporary value; we will update it below
+  age: 0,
   city: "Kigali",
   skills: [
     "HTML",
@@ -33,7 +37,7 @@ profile.phone = "Not provided";
 // Update age
 profile.age = 24;
 
-// Delete linkedin
+// Delete LinkedIn property
 delete profile.social.linkedin;
 
 // Print introduction
@@ -53,18 +57,10 @@ console.log("\nREAD PROPERTY USING VARIABLE");
 const field = "city";
 console.log(profile[field]);
 
-
-
-
 // ==========================================
-// PART 2: ARRAY OF OBJECTS
+// PART 2: ARRAYS OF OBJECTS - STUDENT RECORDS
 // ==========================================
 
-console.log("\n================================");
-console.log("PART 2: STUDENT RECORDS");
-console.log("================================");
-
-// Student cohort
 const cohort = [
   {
     id: 1,
@@ -92,7 +88,7 @@ const cohort = [
   },
 ];
 
-// Calculate a student's average score
+// Calculate student average
 function getAverage(student) {
   const scores = Object.values(student.scores);
 
@@ -101,44 +97,22 @@ function getAverage(student) {
   return Number((total / scores.length).toFixed(2));
 }
 
-// Test getAverage()
+// Add average to every student without changing originals
+const studentsWithAverages = cohort.map((student) => ({
+  ...student,
+  average: getAverage(student),
+}));
+
 console.log("\nSTUDENT AVERAGES");
-
-cohort.forEach((student) => {
-  console.log(`${student.name}: ${getAverage(student)}`);
-});
-
-
-
-// Create a new array with each student's average
-const studentsWithAverages = cohort.map((student) => {
-  return {
-    ...student,
-    average: getAverage(student),
-  };
-});
-
-// Display students with their averages
-console.log("\nSTUDENTS WITH AVERAGES");
-
 console.log(studentsWithAverages);
 
-// Confirm the original cohort was not changed
-console.log("\nORIGINAL COHORT");
-
-console.log(cohort);
-
-
 // Find the student with the highest average
-const topStudent = studentsWithAverages.reduce((top, student) => {
-  return student.average > top.average ? student : top;
-});
+const topStudent = studentsWithAverages.reduce((top, student) =>
+  student.average > top.average ? student : top
+);
 
-// Display the top student
 console.log("\nTOP STUDENT");
-
 console.log(topStudent);
-
 
 // Group students by city
 const studentsByCity = cohort.reduce((groups, student) => {
@@ -151,79 +125,72 @@ const studentsByCity = cohort.reduce((groups, student) => {
   return groups;
 }, {});
 
-// Display students grouped by city
 console.log("\nSTUDENTS GROUPED BY CITY");
-
 console.log(studentsByCity);
 
-// Create an ID-to-name lookup object
+// Create student lookup using Object.fromEntries()
 const studentLookup = Object.fromEntries(
   cohort.map((student) => [student.id, student.name])
 );
 
-// Display the lookup object
-console.log("\nSTUDENT ID LOOKUP");
-
+console.log("\nSTUDENT LOOKUP");
 console.log(studentLookup);
 
-
-
 // ==========================================
-// PART 3: OBJECT REFERENCES
+// PART 3: OBJECT COPYING AND IMMUTABILITY
 // ==========================================
 
-console.log("\n================================");
-console.log("PART 3: OBJECT REFERENCES");
-console.log("================================");
-
-// Demonstrate the reference problem
+// Reference copy
 const referenceCopy = cohort[0];
 
 referenceCopy.city = "Huye";
 
-console.log("\nREFERENCE COPY");
-console.log(referenceCopy);
+console.log("\nREFERENCE COPYING");
+console.log("Original Aline city:", cohort[0].city);
+console.log("Reference copy city:", referenceCopy.city);
 
-console.log("\nORIGINAL STUDENT AFTER REFERENCE CHANGE");
-console.log(cohort[0]);
-
-// Fix the reference problem using spread syntax
+// Shallow copy
 const shallowCopy = { ...cohort[1] };
 
-// Change the copied student's city
 shallowCopy.city = "Kigali";
 
-console.log("\nSHALLOW COPY");
-console.log(shallowCopy);
+console.log("\nSHALLOW COPYING");
+console.log("Original Eric city:", cohort[1].city);
+console.log("Shallow copy city:", shallowCopy.city);
 
-console.log("\nORIGINAL STUDENT AFTER SHALLOW COPY");
-console.log(cohort[1]);
-
-// Demonstrate that nested objects are still shared
+// Nested objects are still shared in a shallow copy
 shallowCopy.scores.html = 100;
 
-console.log("\nSHALLOW COPY SCORES");
-console.log(shallowCopy.scores);
+console.log("Original Eric HTML score:", cohort[1].scores.html);
 
-console.log("\nORIGINAL SCORES AFTER NESTED CHANGE");
-console.log(cohort[1].scores);
-
-// Create a deep copy using structuredClone()
+// Deep copy
 const deepCopy = structuredClone(cohort[2]);
 
-// Change the copied student's city and nested score
 deepCopy.city = "Huye";
 deepCopy.scores.html = 100;
 
-console.log("\nDEEP COPY");
-console.log(deepCopy);
+console.log("\nDEEP COPYING");
+console.log("Original Grace:", cohort[2]);
+console.log("Deep copy of Grace:", deepCopy);
 
-console.log("\nORIGINAL STUDENT AFTER DEEP COPY");
-console.log(cohort[2]);
-
-
-// Update a student's score without mutating the original
+// Immutable score update with validation
 function updateScore(student, subject, value) {
+  // Check whether the requested subject exists
+  if (!Object.hasOwn(student.scores, subject)) {
+    throw new Error(`Invalid subject: ${subject}`);
+  }
+
+  // Check that the score is a number between 0 and 100
+  if (
+    typeof value !== "number" ||
+    !Number.isFinite(value) ||
+    value < 0 ||
+    value > 100
+  ) {
+    throw new Error("Score must be a number between 0 and 100.");
+  }
+
+  // Return a new student object without changing the original
   return {
     ...student,
     scores: {
@@ -236,38 +203,67 @@ function updateScore(student, subject, value) {
 // Update Aline's JavaScript score
 const updatedStudent = updateScore(cohort[0], "js", 95);
 
-console.log("\nUPDATED STUDENT");
-console.log(updatedStudent);
+console.log("\nIMMUTABLE UPDATE");
+console.log("Original Aline:", cohort[0]);
+console.log("Updated Aline:", updatedStudent);
 
-console.log("\nORIGINAL STUDENT");
-console.log(cohort[0]);
+// Verify that the original score remains unchanged
+console.log("Original JS score:", cohort[0].scores.js);
+console.log("Updated JS score:", updatedStudent.scores.js);
 
+// Verify student and scores objects have different references
+console.log(
+  "Different student objects:",
+  cohort[0] !== updatedStudent
+);
 
+console.log(
+  "Different scores objects:",
+  cohort[0].scores !== updatedStudent.scores
+);
 
+// Verify immutability using Jean's record
+const updatedJean = updateScore(cohort[3], "js", 85);
 
+console.log("\nIMMUTABILITY VERIFICATION");
+console.log("Original Jean JS score:", cohort[3].scores.js);
+console.log("Updated Jean JS score:", updatedJean.scores.js);
+console.log("Different student references:", cohort[3] !== updatedJean);
+console.log(
+  "Different scores references:",
+  cohort[3].scores !== updatedJean.scores
+);
+
+// Test invalid score and subject
+console.log("\nVALIDATION TESTS");
+
+try {
+  updateScore(cohort[0], "js", 120);
+} catch (error) {
+  console.log("Invalid score test:", error.message);
+}
+
+try {
+  updateScore(cohort[0], "python", 80);
+} catch (error) {
+  console.log("Invalid subject test:", error.message);
+}
 
 // ==========================================
-// EXTRA: OBJECT METHODS AND PROPERTY CHECKS
+// PART 4: ADDITIONAL OBJECT METHODS
 // ==========================================
 
-console.log("\n================================");
-console.log("OBJECT METHODS");
-console.log("================================");
-
-// Get all property names
 console.log("\nOBJECT KEYS");
 console.log(Object.keys(profile));
 
-// Get all property values
 console.log("\nOBJECT VALUES");
 console.log(Object.values(profile));
 
-// Check whether properties exist
-console.log("\nPROPERTY CHECKS");
+console.log("\nCHECKING OBJECT PROPERTIES");
 console.log("Has name:", Object.hasOwn(profile, "name"));
 console.log("Has email:", Object.hasOwn(profile, "email"));
 
-// Create an object with a computed property name
+// Computed property names
 const propertyName = "course";
 
 const studentDetails = {
@@ -278,55 +274,37 @@ const studentDetails = {
 console.log("\nCOMPUTED PROPERTY");
 console.log(studentDetails);
 
-
 // ==========================================
-// JSON SERIALIZATION AND OBJECT FREEZE
+// PART 5: JSON AND OBJECT FREEZING
 // ==========================================
 
-console.log("\n================================");
-console.log("JSON AND OBJECT FREEZE");
-console.log("================================");
-
-// Convert an object into a JSON string
+// Convert object to JSON
 const profileJSON = JSON.stringify(profile);
 
 console.log("\nJSON STRING");
 console.log(profileJSON);
 
-// Convert the JSON string back into an object
+// Convert JSON back to an object
 const restoredProfile = JSON.parse(profileJSON);
 
 console.log("\nRESTORED PROFILE");
 console.log(restoredProfile);
 
-// Freeze an object to prevent changes
+// Freeze an object
 const frozenStudent = Object.freeze({
   name: "Grace",
   city: "Kigali",
 });
 
-// Attempt to change a frozen property
 frozenStudent.city = "Huye";
 
-console.log("\nFROZEN STUDENT");
-console.log(frozenStudent);
-
-console.log(
-  "Is student frozen:",
-  Object.isFrozen(frozenStudent)
-);
-
-
-
-
+console.log("\nOBJECT FREEZING");
+console.log("Frozen student:", frozenStudent);
+console.log("Is object frozen:", Object.isFrozen(frozenStudent));
 
 // ==========================================
-// JAVASCRIPT CLASSES
+// PART 6: STUDENT CLASS AND CONSTRUCTOR
 // ==========================================
-
-console.log("\n================================");
-console.log("JAVASCRIPT CLASSES");
-console.log("================================");
 
 class Student {
   constructor(name, age, course) {
@@ -340,7 +318,6 @@ class Student {
   }
 }
 
-// Create student objects from the class
 const student1 = new Student(
   "Flavia Ndahiro",
   24,
@@ -353,25 +330,15 @@ const student2 = new Student(
   "Software Development"
 );
 
-// Display student information
-console.log("\nSTUDENT 1");
+console.log("\nSTUDENT CLASS");
 console.log(student1);
 console.log(student1.introduce());
-
-console.log("\nSTUDENT 2");
 console.log(student2);
 console.log(student2.introduce());
 
-
-
-
 // ==========================================
-// GETTERS AND SETTERS
+// PART 7: GETTERS AND SETTERS
 // ==========================================
-
-console.log("\n================================");
-console.log("GETTERS AND SETTERS");
-console.log("================================");
 
 class Course {
   constructor(name, duration) {
@@ -379,12 +346,10 @@ class Course {
     this._duration = duration;
   }
 
-  // Getter
   get duration() {
     return `${this._duration} months`;
   }
 
-  // Setter
   set duration(value) {
     if (value > 0) {
       this._duration = value;
@@ -396,42 +361,17 @@ class Course {
 
 const webCourse = new Course("Frontend Development", 4);
 
-console.log("\nORIGINAL DURATION");
-console.log(webCourse.duration);
+console.log("\nCOURSE GETTER AND SETTER");
+console.log("Original duration:", webCourse.duration);
 
-// Update duration using the setter
 webCourse.duration = 6;
 
-console.log("\nUPDATED DURATION");
-console.log(webCourse.duration);
+console.log("Updated duration:", webCourse.duration);
 
-// Test invalid duration
 webCourse.duration = -2;
 
-console.log("\nDURATION AFTER INVALID UPDATE");
-console.log(webCourse.duration);
-
+console.log("Duration after invalid update:", webCourse.duration);
 
 // ==========================================
-// VERIFY IMMUTABLE UPDATES
+// END OF WEEK 5 DAY 2 ASSIGNMENT
 // ==========================================
-
-console.log("\n================================");
-console.log("IMMUTABLE UPDATE VERIFICATION");
-console.log("================================");
-
-const originalStudent = cohort[3];
-
-const newStudent = updateScore(originalStudent, "js", 85);
-
-console.log("\nORIGINAL STUDENT JAVASCRIPT SCORE");
-console.log(originalStudent.scores.js);
-
-console.log("\nUPDATED STUDENT JAVASCRIPT SCORE");
-console.log(newStudent.scores.js);
-
-console.log("\nIS THE STUDENT OBJECT THE SAME?");
-console.log(originalStudent === newStudent);
-
-console.log("\nIS THE SCORES OBJECT THE SAME?");
-console.log(originalStudent.scores === newStudent.scores);
