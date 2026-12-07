@@ -410,3 +410,28 @@ webCourse.duration = -2;
 
 console.log("\nDURATION AFTER INVALID UPDATE");
 console.log(webCourse.duration);
+
+
+// ==========================================
+// VERIFY IMMUTABLE UPDATES
+// ==========================================
+
+console.log("\n================================");
+console.log("IMMUTABLE UPDATE VERIFICATION");
+console.log("================================");
+
+const originalStudent = cohort[3];
+
+const newStudent = updateScore(originalStudent, "js", 85);
+
+console.log("\nORIGINAL STUDENT JAVASCRIPT SCORE");
+console.log(originalStudent.scores.js);
+
+console.log("\nUPDATED STUDENT JAVASCRIPT SCORE");
+console.log(newStudent.scores.js);
+
+console.log("\nIS THE STUDENT OBJECT THE SAME?");
+console.log(originalStudent === newStudent);
+
+console.log("\nIS THE SCORES OBJECT THE SAME?");
+console.log(originalStudent.scores === newStudent.scores);
