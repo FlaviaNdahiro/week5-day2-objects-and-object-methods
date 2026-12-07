@@ -315,3 +315,49 @@ console.log(
   "Is student frozen:",
   Object.isFrozen(frozenStudent)
 );
+
+
+
+
+
+// ==========================================
+// JAVASCRIPT CLASSES
+// ==========================================
+
+console.log("\n================================");
+console.log("JAVASCRIPT CLASSES");
+console.log("================================");
+
+class Student {
+  constructor(name, age, course) {
+    this.name = name;
+    this.age = age;
+    this.course = course;
+  }
+
+  introduce() {
+    return `My name is ${this.name}. I am ${this.age} years old and I study ${this.course}.`;
+  }
+}
+
+// Create student objects from the class
+const student1 = new Student(
+  "Flavia Ndahiro",
+  24,
+  "Computer Networking"
+);
+
+const student2 = new Student(
+  "Grace",
+  22,
+  "Software Development"
+);
+
+// Display student information
+console.log("\nSTUDENT 1");
+console.log(student1);
+console.log(student1.introduce());
+
+console.log("\nSTUDENT 2");
+console.log(student2);
+console.log(student2.introduce());
