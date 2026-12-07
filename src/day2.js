@@ -361,3 +361,52 @@ console.log(student1.introduce());
 console.log("\nSTUDENT 2");
 console.log(student2);
 console.log(student2.introduce());
+
+
+
+
+// ==========================================
+// GETTERS AND SETTERS
+// ==========================================
+
+console.log("\n================================");
+console.log("GETTERS AND SETTERS");
+console.log("================================");
+
+class Course {
+  constructor(name, duration) {
+    this.name = name;
+    this._duration = duration;
+  }
+
+  // Getter
+  get duration() {
+    return `${this._duration} months`;
+  }
+
+  // Setter
+  set duration(value) {
+    if (value > 0) {
+      this._duration = value;
+    } else {
+      console.log("Duration must be greater than zero.");
+    }
+  }
+}
+
+const webCourse = new Course("Frontend Development", 4);
+
+console.log("\nORIGINAL DURATION");
+console.log(webCourse.duration);
+
+// Update duration using the setter
+webCourse.duration = 6;
+
+console.log("\nUPDATED DURATION");
+console.log(webCourse.duration);
+
+// Test invalid duration
+webCourse.duration = -2;
+
+console.log("\nDURATION AFTER INVALID UPDATE");
+console.log(webCourse.duration);
